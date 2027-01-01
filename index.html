@@ -6,7 +6,10 @@
 <title>RVSK Printlab</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#0a0702;--card:rgba(16,16,16,.78);--accent:#f5c542;--accent2:#ffe082;--text:#fff;--muted:#ccc;--input:rgba(27,27,27,.92);--border:rgba(245,197,66,.5);--glow:rgba(255,170,0,.5)}
 body[data-theme="doraemon"]{--bg:#dff3ff;--card:rgba(255,255,255,.9);--accent:#0096e0;--accent2:#7ed6ff;--text:#063a5c;--muted:#3d6b8a;--input:#fff;--border:rgba(0,150,224,.55);--glow:rgba(0,170,255,.45)}
@@ -794,6 +797,9 @@ el('fDate').value=today();
 setTheme(localStorage.getItem('rvsk_theme')||'rvsk',true);
 renderAll();
 checkAlarm(true);
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
