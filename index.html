@@ -78,7 +78,7 @@ button{cursor:pointer;font-family:inherit;transition:.15s}
 #toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-weight:900;padding:12px 20px;border-radius:99px;display:none;z-index:99;white-space:nowrap}
 #alarm{position:fixed;top:12px;left:12px;right:12px;z-index:70;border-radius:16px;padding:14px;font-weight:900;display:none}
 .months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.month{background:var(--input);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center}
+.month{background:var(--input);border:1px solid var(--border);border-radius:16px;padding:10px 4px;text-align:center;font-size:14px}
 .month.now{border-color:var(--accent);outline:2px solid var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:12px}
 .cal div{background:var(--input);border-radius:10px;padding:7px 2px;min-height:56px;text-align:center}
@@ -87,6 +87,13 @@ button{cursor:pointer;font-family:inherit;transition:.15s}
 .themeBtn{border:2px solid var(--border);border-radius:18px;padding:16px;font-weight:900;font-size:16px}
 .themeBtn.on{outline:3px solid var(--accent)}
 .big{font-size:26px;font-weight:900}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--input);border:1.5px solid var(--border);border-radius:18px;padding:14px;text-align:center}
+.stat .ic{font-size:26px}
+.stat small{color:var(--muted);font-weight:800;letter-spacing:1px}
+.stat .vl{font-size:21px;font-weight:900;margin-top:3px}
+.stat.wide{grid-column:1/3;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#000}
+.stat.wide small{color:#333}
 </style>
 </head>
 <body>
@@ -593,7 +600,19 @@ function totals(list){
 }
 function renderRekap(){
  var t=totals(orders.filter(inRange));
- el('rekapBox').innerHTML='Orderan <b>'+t.n+'</b><br>Kaos <b>'+t.pcs+' pcs</b><br>Omzet <b>'+rp(t.omzet)+'</b><br>Keuntungan <b class="gold">'+rp(t.profit)+'</b><br>DP masuk '+rp(t.dp)+'<br>Sisa <b style="color:#e11">'+rp(t.sisa)+'</b>';
+ var judul='Bulan Ini';
+ if(rekapMode==='week')judul='Minggu Ini';
+ if(rekapMode==='all')judul='Semua Waktu';
+ var h='<div style="text-align:center;font-weight:900;margin-bottom:12px" class="gold">📊 '+judul+'</div>';
+ h+='<div class="statGrid">';
+ h+='<div class="stat"><div class="ic">📦</div><small>ORDERAN</small><div class="vl">'+t.n+'</div></div>';
+ h+='<div class="stat"><div class="ic">👕</div><small>KAOS</small><div class="vl">'+t.pcs+' pcs</div></div>';
+ h+='<div class="stat wide"><small>💰 OMZET</small><div class="vl" style="font-size:27px">'+rp(t.omzet)+'</div></div>';
+ h+='<div class="stat"><div class="ic">✅</div><small>KEUNTUNGAN</small><div class="vl gold">'+rp(t.profit)+'</div></div>';
+ h+='<div class="stat"><div class="ic">💵</div><small>DP MASUK</small><div class="vl">'+rp(t.dp)+'</div></div>';
+ h+='<div class="stat wide" style="background:var(--input);color:var(--text)"><small>🔴 SISA BELUM DIBAYAR</small><div class="vl" style="color:#e11;font-size:25px">'+rp(t.sisa)+'</div></div>';
+ h+='</div>';
+ el('rekapBox').innerHTML=h;
  renderMonths();
 }
 function renderMonths(){
@@ -607,7 +626,7 @@ function renderMonths(){
   });
   var cls='month',tag='';
   if(i===now.getMonth()&&calYear===now.getFullYear()){cls='month now';tag='<br><span class="badge" style="background:var(--accent);color:#000">BULAN INI</span>'}
-  h+='<div class="'+cls+'" onclick="showCal('+i+')">📅<br><b>'+m+'</b>'+tag+'<br><span class="gold"><b>'+pcs+' pcs</b></span><br><small>'+rp(omzet)+'</small></div>';
+  h+='<div class="'+cls+'" onclick="showCal('+i+')"><span style="font-size:13px">📅</span><br><b>'+m+'</b>'+tag+'<br><span class="gold"><b>'+pcs+' pcs</b></span><br><small>'+rp(omzet)+'</small></div>';
  });
  el('months').innerHTML=h;
 }
