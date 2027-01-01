@@ -7,11 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install Pillow
       - run: |
-          convert icon-192.png -resize 192x192! icon-192-baru.png
-          convert icon-512.png -resize 512x512! icon-512-baru.png
-          mv icon-192-baru.png icon-192.png
-          mv icon-512-baru.png icon-512.png
+          python3 -c "from PIL import Image; [Image.open(f'icon-{s}.png').convert('RGB').resize((s,s)).save(f'icon-{s}.png','PNG') for s in (192,512)]"
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
