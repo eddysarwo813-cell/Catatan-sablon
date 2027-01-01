@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RVSK PRINTLAB</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#000;color:#fff;margin:0;padding:14px 16px 110px;background-image:radial-gradient(circle at 50% -10%,rgba(255,106,0,.28),transparent 55%)}
+.wrap{max-width:620px;margin:auto}
+.brand{text-align:center;margin:2px 0 14px}
+.brand img{width:100%;max-width:430px;display:block;margin:auto;filter:drop-shadow(0 12px 24px rgba(255,106,0,.35))}
+.tagline{color:#bbb;font-size:11px;letter-spacing:3px;margin-top:2px;font-weight:bold}.tagline b{color:#ff6a00}
+.saldo{background:linear-gradient(135deg,#ff7a00,#ff5500 55%,#1a0d00 135%);color:#fff;border:2px solid #fff;border-radius:26px;padding:20px;box-shadow:6px 6px 0 #ff6a00,0 18px 40px rgba(255,106,0,.3);position:relative;overflow:hidden}
+.saldo:after{content:"RVSK";position:absolute;right:-6px;bottom:-28px;font-family:Arial Black;font-style:italic;font-size:92px;color:rgba(0,0,0,.22);letter-spacing:-5px}
+.saldo small{font-weight:bold;opacity:.9}.saldo h1{margin:4px 0 14px;font-size:34px;text-shadow:2px 2px 0 #000}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.mini{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px}.mini b{display:block;margin-top:3px}
+.aksi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;text-align:center;font-size:12px;color:#ddd}
+.aksi div{background:#111;border:1px solid #2b1a0d;border-bottom:3px solid #ff6a00;border-radius:18px;padding:13px 4px}.aksi span{font-size:24px;display:block;margin-bottom:5px}
+.box{background:#0d0d0d;border:1px solid #2b2b2b;border-left:5px solid #ff6a00;border-radius:22px;padding:18px;margin-bottom:16px}
+label{font-size:13px;color:#aaa;font-weight:bold}
+input,select,button{width:100%;padding:14px;margin:6px 0 12px;border-radius:15px;border:1px solid #333;background:#171717;color:#fff;font-size:16px}
+input:focus,select:focus{outline:2px solid #ff6a00}
+button{background:linear-gradient(135deg,#ff7a00,#ff5500);color:#fff;font-weight:900;border:2px solid #fff;box-shadow:4px 4px 0 #fff}
+.card{background:#0d0d0d;border:1px solid #2b2b2b;border-radius:22px;padding:16px;margin:13px 0;line-height:1.6}
+.badge{background:#ff6a00;color:#fff;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:900}
+.row{display:flex;justify-content:space-between;border-bottom:1px dashed #333;padding:5px 0}
+.untung{background:#122b18;color:#4ade80;border:1px solid #1f4d2a;border-radius:14px;padding:11px;text-align:center;font-weight:900;margin-top:12px}
+.hapus{background:#241111;color:#ff6b6b;border-color:#552222;box-shadow:none}.sembunyi{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#171717;border:1px solid #2b2b2b;border-radius:18px;padding:15px;text-align:center}.stat b{color:#ff7a00;display:block;margin-top:5px}
+.nav{position:fixed;left:14px;right:14px;bottom:14px;max-width:592px;margin:auto;background:rgba(10,10,10,.97);border:1px solid #333;border-radius:24px;display:flex;padding:8px}
+.nav button{background:transparent;color:#999;margin:0;font-size:13px;padding:10px 4px;border:0;box-shadow:none}.nav button.aktif{background:#ff6a00;color:#fff;border-radius:17px}
+</style></head><body><div class="wrap">
+<div class="brand"><img src="logo.png" alt="RVSK PRINTLAB"><div class="tagline">SABLON <b>PLASTISOL</b> ✦ DTF <b>PRINTING</b></div></div>
+<div class="saldo"><small>💰 UNTUNG BERSIH BULAN IKI</small><h1 id="saldoUntung">Rp0</h1><div class="grid2"><div class="mini">Omzet bulan iki<b id="saldoOmzet">Rp0</b></div><div class="mini">Kurangan durung lunas<b id="saldoKurangan">Rp0</b></div></div></div>
+<div class="aksi"><div onclick="tampil('order')"><span>👕</span>Order Anyar</div><div onclick="tampil('rekap')"><span>📊</span>Rekapan</div><div onclick="tampil('setting')"><span>⚙️</span>Rego</div><div onclick="tampil('rekap')"><span>💸</span>Keuangan</div></div>
+<div id="halOrder"><div class="box"><h3>👕 Orderan Anyar</h3>
+<label>Jeneng pelanggan</label><input id="nama" placeholder="Karang Taruna">
+<label>Jumlah pcs</label><input id="qty" type="number" placeholder="50">
+<label>Jenis sablon</label><select id="jenis"><option value="plastisol">Plastisol Manual</option><option value="dtf">Printing DTF</option></select>
+<label>DP persen</label><input id="dpPersen" type="number" value="50">
+<label>Pengerjaan pirang hari</label><input id="hari" type="number" value="6">
+<label>Tanggal order mlebu</label><input id="tanggal" type="date">
+<button onclick="tambah()">🔥 SIMPEN ORDERAN</button></div><div id="list"></div></div>
+<div id="halRekap" class="sembunyi"><div class="box"><h3>📊 Rekapan Keuangan</h3><label>Pilih periode</label>
+<select id="periode" onchange="renderRekap()"><option value="minggu">Mingguan (7 hari terakhir)</option><option value="bulan" selected>Bulanan (bulan iki)</option><option value="kabeh">Kabeh orderan</option></select>
+<div id="isiRekap"></div></div><div class="box"><h3>Rekap per Bulan</h3><div id="rekapBulan"></div></div></div>
+<div id="halSetting" class="sembunyi"><div class="box"><h3>⚙️ Pengaturan Rego</h3>
+<label>Rego dol 12 pcs punjul</label><input id="sHarga12" type="number">
+<label>Rego dol ngisor 12 pcs</label><input id="sHargaSatuan" type="number">
+<label>Rego kain per kg</label><input id="sKain" type="number">
+<label>1 kg dadi pirang pcs</label><input id="sPcsKg" type="number">
+<label>Jahit + packing per pcs</label><input id="sJahit" type="number">
+<label>Tinta plastisol per pcs</label><input id="sTinta" type="number">
+<label>Print DTF per pcs</label><input id="sDtf" type="number">
+<label>Operasional per pcs</label><input id="sOps" type="number">
+<label>Karyawan per hari</label><input id="sKaryawan" type="number">
+<button onclick="simpenSetting()">SIMPEN PENGATURAN</button></div></div>
+</div>
+<div class="nav"><button id="btnOrder" class="aktif" onclick="tampil('order')">🏠<br>Beranda</button><button id="btnRekap" onclick="tampil('rekap')">📊<br>Rekapan</button><button id="btnSetting" onclick="tampil('setting')">⚙️<br>Rego</button></div>
+<script>
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+let setting=JSON.parse(localStorage.getItem("rvskSetting")||"null")||{harga12:70000,hargaSatuan:90000,kain:135000,pcsKg:4,jahit:6500,tinta:5000,dtf:15000,ops:3000,karyawan:85000};
+let data=JSON.parse(localStorage.getItem("rvsk")||"[]");
+function isiSetting(){sHarga12.value=setting.harga12;sHargaSatuan.value=setting.hargaSatuan;sKain.value=setting.kain;sPcsKg.value=setting.pcsKg;sJahit.value=setting.jahit;sTinta.value=setting.tinta;sDtf.value=setting.dtf;sOps.value=setting.ops;sKaryawan.value=setting.karyawan}
+function simpenSetting(){setting={harga12:+sHarga12.value,hargaSatuan:+sHargaSatuan.value,kain:+sKain.value,pcsKg:+sPcsKg.value,jahit:+sJahit.value,tinta:+sTinta.value,dtf:+sDtf.value,ops:+sOps.value,karyawan:+sKaryawan.value};localStorage.setItem("rvskSetting",JSON.stringify(setting));alert("Pengaturan kesimpen bos");tampil("order")}
+function tampil(h){["order","rekap","setting"].forEach(x=>{document.getElementById("hal"+x[0].toUpperCase()+x.slice(1)).classList.toggle("sembunyi",h!==x);document.getElementById("btn"+x[0].toUpperCase()+x.slice(1)).classList.toggle("aktif",h===x)});window.scrollTo(0,0);if(h==="rekap")renderRekap()}
+function itung(arr){return arr.reduce((a,d)=>({order:a.order+1,pcs:a.pcs+d.qty,omzet:a.omzet+d.total,dp:a.dp+d.dp,kurangan:a.kurangan+d.kurangan,untung:a.untung+d.untung}),{order:0,pcs:0,omzet:0,dp:0,kurangan:0,untung:0})}
+function updateSaldo(){const s=new Date();const arr=data.filter(d=>{if(!d.tglOrder)return
