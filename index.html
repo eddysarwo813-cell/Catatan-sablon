@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="IMG-20270101-WA0035.jpg">
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#000;color:#fff;margin:0;padding:14px 14px 105px;background-image:radial-gradient(circle at 50% 0,rgba(245,197,24,.16),transparent 45%)}
+*{box-sizing:border-box}body{font-family:Arial;background:#000;color:#fff;margin:0;padding:14px 14px 105px}
 .wrap{max-width:620px;margin:auto}
-.brand{text-align:center;margin:0 0 12px}.brand img{width:175px;max-width:55%;display:block;margin:auto}
-.saldo{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url("IMG-20270101-WA0035.jpg") center 28%/cover no-repeat;border:1px solid #f5c518;border-radius:22px;padding:18px;box-shadow:0 0 22px rgba(245,197,24,.28)}
+.brand{text-align:center;margin:0 0 12px;background:#000}.brand img{width:175px;max-width:55%;display:block;margin:auto;background:#000}
+.saldo{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.9)),url("IMG-20270101-WA0035.jpg") center 28%/cover no-repeat;border:1px solid #f5c518;border-radius:22px;padding:18px;box-shadow:0 0 22px rgba(245,197,24,.28)}
 .baris{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(245,197,24,.25)}
 .baris:last-child{border-bottom:0}
 .icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font-size:25px;background:rgba(0,0,0,.55);border:1px solid rgba(245,197,24,.65);border-radius:14px}
@@ -68,36 +68,4 @@ button{background:linear-gradient(135deg,#ffe27a,#f5c518 55%,#b8860b);color:#000
 <div id="isiRekap"></div></div><div class="box"><h3>Rekap per Bulan</h3><div id="rekapBulan"></div></div></div>
 
 <div id="halSetting" class="sembunyi"><div class="box"><h3>⚙️ Pengaturan Harga</h3>
-<label>Harga jual 12 pcs ke atas</label><input id="sHarga12" type="number">
-<label>Harga jual di bawah 12 pcs</label><input id="sHargaSatuan" type="number">
-<label>Harga kain per kg</label><input id="sKain" type="number">
-<label>1 kg jadi berapa pcs</label><input id="sPcsKg" type="number">
-<label>Jahit + packing per pcs</label><input id="sJahit" type="number">
-<label>Tinta plastisol per pcs</label><input id="sTinta" type="number">
-<label>Print DTF per pcs</label><input id="sDtf" type="number">
-<label>Operasional per pcs</label><input id="sOps" type="number">
-<label>Karyawan per hari</label><input id="sKaryawan" type="number">
-<button onclick="simpenSetting()">Simpan Pengaturan</button></div></div>
-</div>
-<div class="nav"><button id="btnOrder" class="aktif" onclick="tampil('order')">⌂<br>Beranda</button><button id="btnRekap" onclick="tampil('rekap')">📋<br>Rekapan</button><button id="btnSetting" onclick="tampil('setting')">🏷️<br>Harga</button></div>
-<script>
-const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
-const UK=["S","M","L","XL","2XL","3XL","4XL","5XL"];
-let setting=JSON.parse(localStorage.getItem("rvskSetting")||"null")||{harga12:70000,hargaSatuan:90000,kain:135000,pcsKg:4,jahit:6500,tinta:5000,dtf:15000,ops:3000,karyawan:85000};
-let data=JSON.parse(localStorage.getItem("rvsk")||"[]");
-daftarUkuran.innerHTML=UK.map(u=>`<div class="ukuran"><b>${u}</b><input id="pendek_${u}" type="number" min="0" placeholder="0" oninput="itungUkuran()"><input id="panjang_${u}" type="number" min="0" placeholder="0" oninput="itungUkuran()"><div class="tot" id="tot_${u}">0</div></div>`).join("");
-function ambilUkuran(){let hasil={},tp=0,tj=0;UK.forEach(u=>{const p=+document.getElementById("pendek_"+u).value||0,j=+document.getElementById("panjang_"+u).value||0;hasil[u]={pendek:p,panjang:j,total:p+j};tp+=p;tj+=j});return{ukuran:hasil,totalPendek:tp,totalPanjang:tj,qty:tp+tj}}
-function itungUkuran(){const r=ambilUkuran();UK.forEach(u=>document.getElementById("tot_"+u).textContent=r.ukuran[u].total);totalUkuran.innerHTML=`<div>Total Pendek:<b>${r.totalPendek}</b></div><div>Total Panjang:<b>${r.totalPanjang}</b></div><div>Total Semua:<b>${r.qty} pcs</b></div>`;return r}
-function isiSetting(){sHarga12.value=setting.harga12;sHargaSatuan.value=setting.hargaSatuan;sKain.value=setting.kain;sPcsKg.value=setting.pcsKg;sJahit.value=setting.jahit;sTinta.value=setting.tinta;sDtf.value=setting.dtf;sOps.value=setting.ops;sKaryawan.value=setting.karyawan}
-function simpenSetting(){setting={harga12:+sHarga12.value,hargaSatuan:+sHargaSatuan.value,kain:+sKain.value,pcsKg:+sPcsKg.value,jahit:+sJahit.value,tinta:+sTinta.value,dtf:+sDtf.value,ops:+sOps.value,karyawan:+sKaryawan.value};localStorage.setItem("rvskSetting",JSON.stringify(setting));alert("Pengaturan tersimpan");tampil("order")}
-function tampil(h){["order","rekap","setting"].forEach(x=>{document.getElementById("hal"+x[0].toUpperCase()+x.slice(1)).classList.toggle("sembunyi",h!==x);document.getElementById("btn"+x[0].toUpperCase()+x.slice(1)).classList.toggle("aktif",h===x)});window.scrollTo(0,0);if(h==="rekap")renderRekap()}
-function itung(arr){return arr.reduce((a,d)=>({order:a.order+1,pcs:a.pcs+d.qty,omzet:a.omzet+d.total,dp:a.dp+d.dp,kurangan:a.kurangan+d.kurangan,untung:a.untung+d.untung}),{order:0,pcs:0,omzet:0,dp:0,kurangan:0,untung:0})}
-function updateSaldo(){const s=new Date();const arr=data.filter(d=>{if(!d.tglOrder)return false;const t=new Date(d.tglOrder);return t.getMonth()===s.getMonth()&&t.getFullYear()===s.getFullYear()});const r=itung(arr);saldoUntung.textContent=rp(r.untung);saldoOmzet.textContent=rp(r.omzet);saldoKurangan.textContent=rp(itung(data).kurangan)}
-function tabelUkuran(d){if(!d.ukuran)return "";let baris=UK.filter(u=>d.ukuran[u]&&d.ukuran[u].total>0).map(u=>`<tr><td><b>${u}</b></td><td>${d.ukuran[u].pendek}</td><td>${d.ukuran[u].panjang}</td><td><b>${d.ukuran[u].total}</b></td></tr>`).join("");return `<table class="tabel"><tr><th>Ukuran</th><th>Pendek</th><th>Panjang</th><th>Total</th></tr>${baris}<tr><td><b>TOTAL</b></td><td><b>${d.totalPendek||0}</b></td><td><b>${d.totalPanjang||0}</b></td><td><b>${d.qty}</b></td></tr></table>`}
-function render(){list.innerHTML=data.map((d,i)=>`<div class="card"><span class="badge">👕 ${d.jenis.toUpperCase()}</span><h3>${d.nama}</h3>${tabelUkuran(d)}<div class="row"><span>${d.qty} pcs x ${rp(d.harga)}</span><b>${rp(d.total)}</b></div><div class="row"><span>DP masuk</span><span style="color:#4ade80">${rp(d.dp)}</span></div><div class="row"><span>Sisa pembayaran</span><b style="color:#f5c518">${rp(d.kurangan)}</b></div><div class="row"><span>Deadline</span><span>${d.deadline}</span></div><div class="untung">▲ Keuntungan bersih ${rp(d.untung)}</div><button class="hapus" onclick="hapus(${i})">Hapus Orderan</button></div>`).join("")||"<p style='text-align:center;color:#888'>Belum ada orderan</p>";localStorage.setItem("rvsk",JSON.stringify(data));updateSaldo()}
-function renderRekap(){const saiki=new Date();let arr=data;if(periode.value==="minggu")arr=data.filter(d=>d.tglOrder&&(saiki-new Date(d.tglOrder))/864e5<=7);if(periode.value==="bulan")arr=data.filter(d=>{if(!d.tglOrder)return false;const t=new Date(d.tglOrder);return t.getMonth()===saiki.getMonth()&&t.getFullYear()===saiki.getFullYear()});const r=itung(arr);isiRekap.innerHTML=`<div class="grid"><div class="stat">Total Orderan<b>${r.order}</b></div><div class="stat">Total Kaos<b>${r.pcs} pcs</b></div><div class="stat">Omzet<b>${rp(r.omzet)}</b></div><div class="stat">Keuntungan Bersih<b>${rp(r.untung)}</b></div><div class="stat">DP Sudah Masuk<b>${rp(r.dp)}</b></div><div class="stat">Sisa Pembayaran<b>${rp(r.kurangan)}</b></div></div>`;let perBulan={};data.forEach(d=>{if(!d.tglOrder)return;const t=new Date(d.tglOrder);const k=t.toLocaleDateString("id-ID",{month:"long",year:"numeric"});perBulan[k]=perBulan[k]||[];perBulan[k].push(d)});rekapBulan.innerHTML=Object.keys(perBulan).map(k=>{const x=itung(perBulan[k]);return `<div class="row"><span><b>${k}</b><br>${x.order} orderan • ${x.pcs} pcs</span><span style="text-align:right">Omzet ${rp(x.omzet)}<br><b style="color:#4ade80">Untung ${rp(x.untung)}</b></span></div>`}).join("")||"<p style='color:#888'>Belum ada data rekapan</p>"}
-function tambah(){const r=itungUkuran(),qty=r.qty;if(!qty)return alert("Isi ukuran kaos dulu");const nama=document.getElementById("nama").value||"Tanpa Nama",jenis=document.getElementById("jenis").value,dpPersen=+document.getElementById("dpPersen").value,hari=+document.getElementById("hari").value;const tglOrder=document.getElementById("tanggal").value||new Date().toISOString().slice(0,10);const tgl=new Date(tglOrder);const harga=qty>=12?setting.harga12:setting.hargaSatuan,total=qty*harga,dp=total*dpPersen/100,kurangan=total-dp;const kain=qty/setting.pcsKg*setting.kain,jahit=qty*setting.jahit,tinta=qty*(jenis==="dtf"?setting.dtf:setting.tinta),ops=qty*setting.ops,karyawan=hari*setting.karyawan;const untung=total-(kain+jahit+tinta+ops+karyawan);tgl.setDate(tgl.getDate()+hari);data.unshift({nama,qty,ukuran:r.ukuran,totalPendek:r.totalPendek,totalPanjang:r.totalPanjang,jenis,harga,total,dp,kurangan,kain,jahit,tinta,ops,karyawan,untung,tglOrder,deadline:tgl.toLocaleDateString("id-ID")});render();alert("Orderan tersimpan")}
-function hapus(i){data.splice(i,1);render()}
-isiSetting();render();itungUkuran();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script></body></html>
+<label>Harga jual 12 pcs ke atas</label><input id
