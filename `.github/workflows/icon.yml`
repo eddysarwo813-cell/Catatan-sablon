@@ -1,0 +1,20 @@
+name: Gawe Icon PNG
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          convert icon-192.png -resize 192x192! icon-192-baru.png
+          convert icon-512.png -resize 512x512! icon-512-baru.png
+          mv icon-192-baru.png icon-192.png
+          mv icon-512-baru.png icon-512.png
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add icon-192.png icon-512.png
+          git commit -m "Convert icon dadi PNG" || echo "ora ono owahan"
+          git push
